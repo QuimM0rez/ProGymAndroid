@@ -82,6 +82,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 // Nodo Desafío Titán (abre Desafío de Sebastián)
                 Intent irDesafio = new Intent(MainActivity.this, Desafio.class);
+                irDesafio.putExtra(Desafio.EXTRA_TITAN, true);
                 startActivity(irDesafio);
             }
         });

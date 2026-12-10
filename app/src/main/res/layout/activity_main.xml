@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/progym_dark"
     android:orientation="vertical"
     tools:context=".MainActivity">
@@ -124,7 +125,8 @@
                 android:id="@+id/cardReto"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/bg_reto_progym"
+                android:foreground="?attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="vertical"
@@ -163,7 +165,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:fontFamily="sans-serif-black"
-                    android:text="100 Flexiones + 50 Dominadas"
+                    android:text="@string/pg_reto_ejercicios"
                     android:textColor="@color/white"
                     android:textSize="18sp" />
 
@@ -175,32 +177,13 @@
                     android:textColor="@color/progym_text_muted"
                     android:textSize="13sp" />
 
-                <!-- Barra de progreso del reto -->
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ProgressBar
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="0dp"
-                        android:layout_height="10dp"
-                        android:layout_weight="1"
-                        android:max="100"
-                        android:progress="65"
-                        android:progressTint="@color/progym_secondary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:fontFamily="sans-serif-black"
-                        android:text="65%"
-                        android:textColor="@color/progym_secondary"
-                        android:textSize="13sp" />
-                </LinearLayout>
+                    android:text="@string/pg_abrir_reto"
+                    android:textColor="@color/progym_secondary"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- TÍTULO: RUTA DE RUTINAS -->
@@ -425,6 +408,16 @@
 
             </RelativeLayout>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/pg_accesos"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/progym_text"
+                android:textSize="20sp" />
+
             <Button
                 android:id="@+id/btnUsuarios"
                 android:layout_width="match_parent"
@@ -471,6 +464,7 @@
         <!-- 1. Home (Seleccionado) -->
         <FrameLayout
             android:id="@+id/navHome"
+            android:contentDescription="Inicio"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
@@ -486,6 +480,7 @@
         <!-- 2. Tienda de Puntos / Recompensas -->
         <FrameLayout
             android:id="@+id/navTienda"
+            android:contentDescription="Tienda"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -503,6 +498,7 @@
         <!-- 3. Mancuerna / Rutinas de fuerza -->
         <FrameLayout
             android:id="@+id/navDumbbell"
+            android:contentDescription="Ejercicios"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
@@ -518,6 +514,7 @@
         <!-- 4. Escudo / Ranking Liga -->
         <FrameLayout
             android:id="@+id/navShield"
+            android:contentDescription="Ranking"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
@@ -533,6 +530,7 @@
         <!-- 5. Trofeo / Retos cumplidos -->
         <FrameLayout
             android:id="@+id/navTrophy"
+            android:contentDescription="Desafíos"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
@@ -548,6 +546,7 @@
         <!-- 6. Perfil / Salir -->
         <FrameLayout
             android:id="@+id/navDots"
+            android:contentDescription="Volver al ingreso"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">

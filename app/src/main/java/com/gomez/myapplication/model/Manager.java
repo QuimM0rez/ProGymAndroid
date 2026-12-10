@@ -49,6 +49,13 @@ public class Manager {
         return gimnasios;
     }
 
+    public int contarUsuarios() {
+        try (Cursor fila = conexion.getReadableDatabase().rawQuery("SELECT COUNT(*) FROM usuario", null)) {
+            fila.moveToFirst();
+            return fila.getInt(0);
+        }
+    }
+
     public void cerrar() {
         conexion.close();
     }
