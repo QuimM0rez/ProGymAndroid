@@ -11,6 +11,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PROGYM">
 
+        <activity android:name=".RegistrosActivity" android:exported="false" />
+
         <!-- Login es la primera pantalla (Launcher) -->
         <activity
             android:name=".LoginActivity"

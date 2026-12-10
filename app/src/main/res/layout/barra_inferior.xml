@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/progym_nav"
+    android:orientation="horizontal"
+    android:paddingHorizontal="3dp"
+    android:paddingVertical="5dp">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tabInicio"
+        style="@style/PestanaProGym"
+        android:drawableTop="@drawable/ic_home"
+        android:text="@string/tab_inicio" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tabTienda"
+        style="@style/PestanaProGym"
+        android:drawableTop="@drawable/ic_store"
+        android:text="@string/tab_tienda" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tabRutinas"
+        style="@style/PestanaProGym"
+        android:drawableTop="@drawable/ic_dumbbell"
+        android:text="@string/tab_rutinas" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tabLiga"
+        style="@style/PestanaProGym"
+        android:drawableTop="@drawable/ic_duo_shield"
+        android:text="@string/tab_liga" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tabRetos"
+        style="@style/PestanaProGym"
+        android:drawableTop="@drawable/ic_trophy"
+        android:text="@string/tab_retos" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tabMas"
+        style="@style/PestanaProGym"
+        android:drawableTop="@drawable/ic_person"
+        android:text="@string/tab_mas" />
+</LinearLayout>

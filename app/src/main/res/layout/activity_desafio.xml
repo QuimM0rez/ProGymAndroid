@@ -5,29 +5,28 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/negro"
+    android:fitsSystemWindows="true"
+    android:background="@color/progym_dark"
     android:orientation="vertical"
     tools:context=".Desafio">
 
-    <!-- Top Bar con botón volver -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
+        android:minHeight="60dp"
+        android:background="@color/progym_nav"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp">
+        android:paddingHorizontal="12dp">
 
-        <ImageView
+        <ImageButton
             android:id="@+id/btnVolver"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:contentDescription="Volver"
-            android:focusable="true"
-            android:padding="6dp"
+            android:contentDescription="@string/pg_atras"
+            android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/white" />
+            app:tint="@color/progym_text" />
 
         <TextView
             android:layout_width="0dp"
@@ -35,73 +34,107 @@
             android:layout_weight="1"
             android:fontFamily="sans-serif-black"
             android:gravity="center"
-            android:letterSpacing="0.08"
-            android:text="DESAFÍO PRO GYM"
-            android:textColor="@color/rojo"
-            android:textSize="18sp" />
+            android:letterSpacing="0.12"
+            android:text="PRO GYM"
+            android:textColor="@color/progym_secondary"
+            android:textSize="20sp" />
 
-        <View
-            android:layout_width="36dp"
-            android:layout_height="36dp" />
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_flag_colombia" />
     </LinearLayout>
 
-    <Space
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="30dp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:fontFamily="sans-serif-black"
-        android:text="🏋️‍♂️ Desafio del Gimnasio 🏋️‍♀️"
-        android:textColor="@color/rojo"
-        android:textSize="20sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/pg_desafio"
+                android:textColor="@color/progym_text"
+                android:textSize="28sp" />
 
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="20dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_reto_progym"
+                android:orientation="vertical"
+                android:padding="20dp">
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_trophy"
+                    app:tint="@color/duo_gold" />
+                <TextView
+                    android:id="@+id/retoTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-black"
+                    android:text="@string/pg_reto_dia"
+                    android:textColor="@color/white"
+                    android:textSize="23sp" />
+                <TextView
+                    android:id="@+id/retoDetalle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/pg_reto_ejercicios"
+                    android:textColor="@color/progym_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:fontFamily="sans-serif-black"
-        android:gravity="center"
-        android:paddingHorizontal="24dp"
-        android:text="Selecciona un usuario para registrar su desafio completado"
-        android:textColor="@color/white"
-        android:textSize="15sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/reg_usuarios"
+                android:textColor="@color/progym_text"
+                android:textSize="20sp" />
+            <TextView
+                android:id="@+id/estadoUsuarios"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/progym_text_muted"
+                android:textSize="16sp"
+                tools:text="Todavía no hay usuarios registrados." />
+            <Button
+                android:id="@+id/btnUsuarios"
+                android:background="@drawable/bg_button_gradient"
+                android:textColor="@color/white"
+                app:backgroundTint="@null"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="52dp"
+                android:text="@string/pg_abrir_usuarios"
+                android:textAllCaps="false" />
+            <Button
+                android:id="@+id/btnVolverMenu"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:text="@string/reg_volver"
+                android:textAllCaps="false" />
+        </LinearLayout>
+    </ScrollView>
 
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="30dp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:fontFamily="sans-serif-black"
-        android:gravity="center"
-        android:paddingHorizontal="24dp"
-        android:text="⚠️ No se pudieron cargar los usuarios. Verifica tu conexión."
-        android:textColor="@color/rojo"
-        android:textSize="14sp" />
-
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="30dp" />
-
-    <Button
-        android:id="@+id/btnVolverMenu"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_gravity="center"
-        android:backgroundTint="@color/rojo"
-        android:fontFamily="sans-serif-bold"
-        android:paddingHorizontal="24dp"
-        android:text="Volver al Menú Principal"
-        android:textAllCaps="false"
-        android:textColor="@color/white" />
-
+    <include android:id="@+id/barra" layout="@layout/barra_inferior" />
 </LinearLayout>

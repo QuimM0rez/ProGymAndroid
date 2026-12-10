@@ -1,6 +1,5 @@
 package com.gomez.myapplication;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -23,14 +22,13 @@ public class TiendaActivity extends AppCompatActivity {
 
         // paso 3 seteo o configuro
         setContentView(binding.getRoot());
+        BarraInferior.conectar(this, binding.barra, R.id.tabTienda);
 
         // paso 4 funcion onclick
         // Botón volver
         binding.btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent irMain = new Intent(TiendaActivity.this, MainActivity.class);
-                startActivity(irMain);
                 finish();
             }
         });
@@ -72,60 +70,6 @@ public class TiendaActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Toast.makeText(TiendaActivity.this, "¡Canjeaste Proteína Whey por 1500 puntos!", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // Barra inferior: Botón Home regresa al MainActivity
-        binding.navHome.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irMain = new Intent(TiendaActivity.this, MainActivity.class);
-                startActivity(irMain);
-                finish();
-            }
-        });
-
-        // 2. Icono de Tienda (actual)
-        binding.navTienda.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "Ya estás en la Tienda de Recompensas", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        binding.navDumbbell.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irMain = new Intent(TiendaActivity.this, MainActivity.class);
-                startActivity(irMain);
-                finish();
-            }
-        });
-
-        // 4. Escudo / Ranking Liga (abre Ranking de Quim)
-        binding.navShield.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irRanking = new Intent(TiendaActivity.this, Ranking.class);
-                startActivity(irRanking);
-            }
-        });
-
-        // 5. Trofeo / Desafíos (abre Desafío del Gimnasio)
-        binding.navTrophy.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irDesafio = new Intent(TiendaActivity.this, Desafio.class);
-                startActivity(irDesafio);
-            }
-        });
-
-        binding.navDots.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irLogin = new Intent(TiendaActivity.this, LoginActivity.class);
-                startActivity(irLogin);
-                finish();
             }
         });
     }

@@ -1,0 +1,18 @@
+<resources>
+    <string name="pg_atras">Atrás</string>
+    <string name="pg_desafio">Desafíos</string>
+    <string name="pg_reto_dia">Reto del día</string>
+    <string name="pg_titan">Desafío Titán</string>
+    <string name="pg_reto_ejercicios">100 flexiones + 50 dominadas</string>
+    <string name="pg_abrir_reto">Ver desafío →</string>
+    <string name="pg_abrir_usuarios">Abrir usuarios</string>
+    <string name="pg_sin_usuarios">Todavía no hay usuarios registrados.</string>
+    <string name="pg_error_usuarios">No se pudo leer la lista en este dispositivo.</string>
+    <plurals name="pg_cantidad_usuarios">
+        <item quantity="one">%d usuario registrado</item>
+        <item quantity="other">%d usuarios registrados</item>
+    </plurals>
+    <string name="pg_saldo">Ver saldo</string>
+    <string name="pg_accesos">Registros</string>
+    <string name="pg_titan_detalle">Último desafío de la ruta de rutinas.</string>
+</resources>

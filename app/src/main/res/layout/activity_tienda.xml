@@ -5,6 +5,7 @@
     android:id="@+id/tiendaRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/progym_dark"
     android:orientation="vertical"
     tools:context=".TiendaActivity">
@@ -21,13 +22,13 @@
         <!-- Botón Volver -->
         <ImageView
             android:id="@+id/btnVolver"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:contentDescription="Volver"
             android:focusable="true"
-            android:padding="6dp"
+            android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/white" />
 
@@ -70,6 +71,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
+                android:background="@drawable/bg_reto_progym"
+                android:padding="16dp"
                 android:layout_marginBottom="16dp">
 
                 <LinearLayout
@@ -119,10 +122,11 @@
                     android:background="@drawable/bg_pill_button"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="sans-serif-bold"
-                    android:paddingHorizontal="18dp"
-                    android:paddingVertical="8dp"
-                    android:text="Canjear"
+                    android:textStyle="bold"
+                    android:paddingHorizontal="16dp"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:text="@string/pg_saldo"
                     android:textColor="@color/white"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -177,7 +181,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-bold"
+                    android:textStyle="bold"
                     android:text="500 Puntos"
                     android:textColor="@color/progym_secondary"
                     android:textSize="16sp" />
@@ -246,8 +250,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:fontFamily="sans-serif-bold"
-                        android:maxLines="1"
+                        android:textStyle="bold"
+                        android:maxLines="2"
                         android:text="Toalla de Gimnasio"
                         android:textColor="@color/white"
                         android:textSize="13sp" />
@@ -263,10 +267,11 @@
                     <Button
                         android:id="@+id/btnCanjearToalla"
                         android:layout_width="match_parent"
-                        android:layout_height="38dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_pill_button"
-                        android:fontFamily="sans-serif-bold"
+                        android:textStyle="bold"
                         android:text="Canjear"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
@@ -303,8 +308,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:fontFamily="sans-serif-bold"
-                        android:maxLines="1"
+                        android:textStyle="bold"
+                        android:maxLines="2"
                         android:text="Creatina Monohidrato"
                         android:textColor="@color/white"
                         android:textSize="13sp" />
@@ -320,10 +325,11 @@
                     <Button
                         android:id="@+id/btnCanjearCreatina"
                         android:layout_width="match_parent"
-                        android:layout_height="38dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginTop="8dp"
                         android:background="@drawable/bg_pill_button"
-                        android:fontFamily="sans-serif-bold"
+                        android:textStyle="bold"
                         android:text="Canjear"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
@@ -384,7 +390,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-bold"
+                        android:textStyle="bold"
                         android:text="1500 Puntos"
                         android:textColor="@color/progym_secondary"
                         android:textSize="13sp" />
@@ -393,9 +399,10 @@
                 <Button
                     android:id="@+id/btnCanjearProteina"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
                     android:background="@drawable/bg_gradient_button"
-                    android:fontFamily="sans-serif-bold"
+                    android:textStyle="bold"
                     android:paddingHorizontal="16dp"
                     android:text="Canjear"
                     android:textAllCaps="false"
@@ -407,122 +414,5 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- ===== BOTTOM BAR NAVEGACIÓN ===== -->
-    <LinearLayout
-        android:id="@+id/bottomNav"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:background="@color/progym_nav"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="6dp">
-
-        <!-- 1. Home / Inicio -->
-        <FrameLayout
-            android:id="@+id/navHome"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_duo_home_color" />
-        </FrameLayout>
-
-        <!-- 2. Tienda (Activo) -->
-        <FrameLayout
-            android:id="@+id/navTienda"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <View
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_duo_store_selected" />
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_store"
-                app:tint="@color/progym_secondary" />
-        </FrameLayout>
-
-        <!-- 3. Mancuerna -->
-        <FrameLayout
-            android:id="@+id/navDumbbell"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_dumbbell"
-                app:tint="@color/progym_text_muted" />
-        </FrameLayout>
-
-        <!-- 4. Escudo -->
-        <FrameLayout
-            android:id="@+id/navShield"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_duo_shield"
-                app:tint="@color/progym_text_muted" />
-        </FrameLayout>
-
-        <!-- 5. Trofeo / Desafíos -->
-        <FrameLayout
-            android:id="@+id/navTrophy"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_trophy"
-                app:tint="@color/duo_gold" />
-        </FrameLayout>
-
-        <!-- 6. Perfil -->
-        <FrameLayout
-            android:id="@+id/navDots"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_person"
-                app:tint="@color/progym_text_muted" />
-        </FrameLayout>
-    </LinearLayout>
-
+    <include android:id="@+id/barra" layout="@layout/barra_inferior" />
 </LinearLayout>

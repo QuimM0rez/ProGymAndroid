@@ -23,6 +23,22 @@ public class MainActivity extends AppCompatActivity {
 
         // paso 3 seteo o configuro
         setContentView(binding.getRoot());
+        BarraInferior.conectar(this, binding.barra, R.id.tabInicio);
+
+        binding.btnUsuarios.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent pantalla = new Intent(MainActivity.this, RegistrosActivity.class);
+                pantalla.putExtra(RegistrosActivity.EXTRA_USUARIOS, true);
+                startActivity(pantalla);
+            }
+        });
+        binding.btnGimnasios.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, RegistrosActivity.class));
+            }
+        });
 
         // paso 4 funcion onclick para las rutinas
         binding.btnRutina1.setOnClickListener(new View.OnClickListener() {
@@ -67,60 +83,34 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 // Nodo Desafío Titán (abre Desafío de Sebastián)
                 Intent irDesafio = new Intent(MainActivity.this, Desafio.class);
+                irDesafio.putExtra(Desafio.EXTRA_TITAN, true);
                 startActivity(irDesafio);
             }
         });
 
-        // paso 4 funcion onclick para la barra inferior
-        binding.navHome.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Inicio", Toast.LENGTH_SHORT).show();
-            }
-        });
+        if (savedInstanceState == null && getIntent().getBooleanExtra(BarraInferior.MOSTRAR_RUTINAS, false)) {
+            mostrarSeccion(true);
+        } else if (savedInstanceState != null && savedInstanceState.getBoolean("enRutinas")) {
+            BarraInferior.marcar(binding.barra, R.id.tabRutinas);
+        }
+    }
 
-        // 2. Icono de Tienda (abre la Tienda de Recompensas)
-        binding.navTienda.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irTienda = new Intent(MainActivity.this, TiendaActivity.class);
-                startActivity(irTienda);
-            }
-        });
+    @Override
+    protected void onSaveInstanceState(Bundle estado) {
+        super.onSaveInstanceState(estado);
+        estado.putBoolean("enRutinas", binding.barra.tabRutinas.isSelected());
+    }
 
-        binding.navDumbbell.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Sección Ejercicios", Toast.LENGTH_SHORT).show();
-            }
-        });
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        mostrarSeccion(intent.getBooleanExtra(BarraInferior.MOSTRAR_RUTINAS, false));
+    }
 
-        // 4. Escudo / Ranking Liga (abre Ranking de Quim)
-        binding.navShield.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irRanking = new Intent(MainActivity.this, Ranking.class);
-                startActivity(irRanking);
-            }
-        });
-
-        // 5. Trofeo / Desafíos (abre Desafío del Gimnasio)
-        binding.navTrophy.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent irDesafio = new Intent(MainActivity.this, Desafio.class);
-                startActivity(irDesafio);
-            }
-        });
-
-        binding.navDots.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Redirige al Login al presionar el perfil
-                Intent irLogin = new Intent(MainActivity.this, LoginActivity.class);
-                startActivity(irLogin);
-                finish();
-            }
-        });
+    void mostrarSeccion(boolean rutinas) {
+        BarraInferior.marcar(binding.barra, rutinas ? R.id.tabRutinas : R.id.tabInicio);
+        binding.scrollContenido.post(() -> binding.scrollContenido.smoothScrollTo(
+                0, rutinas ? binding.tituloRutinas.getTop() : 0));
     }
 }
