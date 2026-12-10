@@ -24,6 +24,21 @@ public class MainActivity extends AppCompatActivity {
         // paso 3 seteo o configuro
         setContentView(binding.getRoot());
 
+        binding.btnUsuarios.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent pantalla = new Intent(MainActivity.this, RegistrosActivity.class);
+                pantalla.putExtra(RegistrosActivity.EXTRA_USUARIOS, true);
+                startActivity(pantalla);
+            }
+        });
+        binding.btnGimnasios.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, RegistrosActivity.class));
+            }
+        });
+
         // paso 4 funcion onclick para las rutinas
         binding.btnRutina1.setOnClickListener(new View.OnClickListener() {
             @Override

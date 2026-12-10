@@ -1,0 +1,20 @@
+<resources>
+    <string name="reg_usuarios">Usuarios</string>
+    <string name="reg_gimnasios">Gimnasios</string>
+    <string name="reg_nombre_usuario">Nombre del usuario</string>
+    <string name="reg_nombre_gimnasio">Nombre del gimnasio</string>
+    <string name="reg_correo">Correo electrónico</string>
+    <string name="reg_ciudad">Ciudad</string>
+    <string name="reg_guardar">Guardar</string>
+    <string name="reg_listar">Ver registros</string>
+    <string name="reg_volver">Volver al inicio</string>
+    <string name="reg_guardado">Registro guardado</string>
+    <string name="reg_vacio">Todavía no hay registros.</string>
+    <string name="reg_falta_nombre">Escribe el nombre.</string>
+    <string name="reg_falta_ciudad">Escribe la ciudad.</string>
+    <string name="reg_falta_correo">Escribe un correo válido.</string>
+    <string name="reg_correo_repetido">Este correo ya está registrado.</string>
+    <string name="reg_gym_repetido">Este gimnasio ya está registrado en esa ciudad.</string>
+    <string name="reg_error_guardar">No se pudo guardar el registro.</string>
+    <string name="reg_error_listar">No se pudo leer la lista. Pulsa Ver registros para volver a intentarlo.</string>
+</resources>

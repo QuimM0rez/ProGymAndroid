@@ -425,6 +425,19 @@
 
             </RelativeLayout>
 
+            <Button
+                android:id="@+id/btnUsuarios"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reg_usuarios" />
+
+            <Button
+                android:id="@+id/btnGimnasios"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/reg_gimnasios" />
+
             <!-- FRASE MOTIVACIONAL AL FINAL (De la página web) -->
             <TextView
                 android:layout_width="match_parent"
