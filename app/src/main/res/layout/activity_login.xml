@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:padding="24dp">
 
-        <!-- Resplandor del logo -->
+
         <View
             android:id="@+id/vGlow"
             android:layout_width="180dp"

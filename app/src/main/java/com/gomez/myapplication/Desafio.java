@@ -20,6 +20,7 @@ public class Desafio extends AppCompatActivity {
         super.onCreate(estado);
         binding = ActivityDesafioBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        BarraInferior.conectar(this, binding.barra, R.id.tabRetos);
         manager = new Manager(this);
         if (getIntent().getBooleanExtra(EXTRA_TITAN, false)) {
             binding.retoTitulo.setText(R.string.pg_titan);

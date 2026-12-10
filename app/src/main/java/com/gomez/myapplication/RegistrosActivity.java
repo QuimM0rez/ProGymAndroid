@@ -29,6 +29,7 @@ public class RegistrosActivity extends AppCompatActivity {
         super.onCreate(estado);
         binding = ActivityRegistrosBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        BarraInferior.conectar(this, binding.barra, R.id.tabMas);
         manager = new Manager(this);
         usuarios = getIntent().getBooleanExtra(EXTRA_USUARIOS, false);
 

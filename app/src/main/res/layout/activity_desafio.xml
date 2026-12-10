@@ -10,7 +10,6 @@
     android:orientation="vertical"
     tools:context=".Desafio">
 
-    <!-- Top Bar con botón volver -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -49,7 +48,8 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true">
         <LinearLayout
             android:layout_width="match_parent"
@@ -115,6 +115,9 @@
                 tools:text="Todavía no hay usuarios registrados." />
             <Button
                 android:id="@+id/btnUsuarios"
+                android:background="@drawable/bg_button_gradient"
+                android:textColor="@color/white"
+                app:backgroundTint="@null"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -132,4 +135,6 @@
                 android:textAllCaps="false" />
         </LinearLayout>
     </ScrollView>
+
+    <include android:id="@+id/barra" layout="@layout/barra_inferior" />
 </LinearLayout>
