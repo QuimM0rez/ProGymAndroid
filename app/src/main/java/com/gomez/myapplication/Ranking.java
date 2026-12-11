@@ -8,6 +8,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.gomez.myapplication.databinding.ActivityRankingBinding;
+import com.gomez.myapplication.model.TiendaActivity;
 
 public class Ranking extends AppCompatActivity {
 

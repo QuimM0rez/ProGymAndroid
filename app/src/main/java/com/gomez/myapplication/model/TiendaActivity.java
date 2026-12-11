@@ -1,4 +1,4 @@
-package com.gomez.myapplication;
+package com.gomez.myapplication.model;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -7,25 +7,26 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.gomez.myapplication.Desafio;
+import com.gomez.myapplication.LoginActivity;
+import com.gomez.myapplication.MainActivity;
+import com.gomez.myapplication.Ranking;
 import com.gomez.myapplication.databinding.ActivityTiendaBinding;
 
 public class TiendaActivity extends AppCompatActivity {
 
-    // paso 1 declaro la variable binding
     private ActivityTiendaBinding binding;
+    private TiendaDbHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // paso 2 asigno en la variable el activity
         binding = ActivityTiendaBinding.inflate(getLayoutInflater());
-
-        // paso 3 seteo o configuro
         setContentView(binding.getRoot());
 
-        // paso 4 funcion onclick
-        // Botón volver
+        dbHelper = new TiendaDbHelper(this);
+
         binding.btnVolver.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -35,47 +36,46 @@ public class TiendaActivity extends AppCompatActivity {
             }
         });
 
-        // Botón canjear puntos del encabezado
         binding.btnCanjearPuntos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "Tienes 750 puntos disponibles para canjear", Toast.LENGTH_SHORT).show();
+                int puntos = dbHelper.obtenerPuntos();
+                Toast.makeText(
+                        TiendaActivity.this,
+                        "Tienes " + puntos + " puntos disponibles para canjear",
+                        Toast.LENGTH_SHORT
+                ).show();
             }
         });
 
-        // Botón canjear botella
         binding.btnCanjearBotella.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Botella Deportiva por 500 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_BOTELLA, TiendaDbHelper.COSTO_BOTELLA);
             }
         });
 
-        // Botón canjear toalla
         binding.btnCanjearToalla.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Toalla de Gimnasio por 300 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_TOALLA, TiendaDbHelper.COSTO_TOALLA);
             }
         });
 
-        // Botón canjear creatina
         binding.btnCanjearCreatina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Creatina Monohidrato por 1200 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_CREATINA, TiendaDbHelper.COSTO_CREATINA);
             }
         });
 
-        // Botón canjear proteína
         binding.btnCanjearProteina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Proteína Whey por 1500 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_PROTEINA, TiendaDbHelper.COSTO_PROTEINA);
             }
         });
 
-        // Barra inferior: Botón Home regresa al MainActivity
         binding.navHome.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -85,7 +85,6 @@ public class TiendaActivity extends AppCompatActivity {
             }
         });
 
-        // 2. Icono de Tienda (actual)
         binding.navTienda.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -102,7 +101,6 @@ public class TiendaActivity extends AppCompatActivity {
             }
         });
 
-        // 4. Escudo / Ranking Liga (abre Ranking de Quim)
         binding.navShield.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -111,7 +109,6 @@ public class TiendaActivity extends AppCompatActivity {
             }
         });
 
-        // 5. Trofeo / Desafíos (abre Desafío del Gimnasio)
         binding.navTrophy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -128,5 +125,32 @@ public class TiendaActivity extends AppCompatActivity {
                 finish();
             }
         });
+    }
+
+    private void procesarCanje(String nombreRecompensa, int costo) {
+        boolean exito = dbHelper.canjearRecompensa(nombreRecompensa, costo);
+        if (exito) {
+            int restantes = dbHelper.obtenerPuntos();
+            Toast.makeText(
+                    this,
+                    "¡Canjeaste " + nombreRecompensa + " por " + costo + " puntos! Saldo: " + restantes,
+                    Toast.LENGTH_SHORT
+            ).show();
+        } else {
+            int actuales = dbHelper.obtenerPuntos();
+            Toast.makeText(
+                    this,
+                    "Puntos insuficientes (" + actuales + "/" + costo + ")",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (dbHelper != null) {
+            dbHelper.close();
+        }
     }
 }

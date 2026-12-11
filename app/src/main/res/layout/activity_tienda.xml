@@ -7,9 +7,8 @@
     android:layout_height="match_parent"
     android:background="@color/progym_dark"
     android:orientation="vertical"
-    tools:context=".TiendaActivity">
+    tools:context=".model.TiendaActivity">
 
-    <!-- ===== TOP BAR: PRO GYM ===== -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="60dp"
