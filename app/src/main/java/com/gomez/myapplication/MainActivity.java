@@ -88,10 +88,12 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 3. Icono de Mancuerna / Gimnasios (abre Sedes y Gimnasios)
         binding.navDumbbell.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Sección Ejercicios", Toast.LENGTH_SHORT).show();
+                Intent irGimnasios = new Intent(MainActivity.this, GimnasiosActivity.class);
+                startActivity(irGimnasios);
             }
         });
 
@@ -113,13 +115,12 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 6. Perfil / Usuarios (abre Comunidad y Perfil)
         binding.navDots.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Redirige al Login al presionar el perfil
-                Intent irLogin = new Intent(MainActivity.this, LoginActivity.class);
-                startActivity(irLogin);
-                finish();
+                Intent irUsuarios = new Intent(MainActivity.this, UsuariosActivity.class);
+                startActivity(irUsuarios);
             }
         });
     }
