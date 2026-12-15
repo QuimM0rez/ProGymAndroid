@@ -7,13 +7,13 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.gomez.myapplication.databinding.ActivityTiendaBinding;
-import com.gomez.myapplication.model.TiendaDbHelper;
+import com.gomez.myapplication.model.TiendaDb;
 
 public class TiendaActivity extends AppCompatActivity {
 
     // paso 1 declaro la variable binding
     private ActivityTiendaBinding binding;
-    private TiendaDbHelper dbHelper;
+    private TiendaDb dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +26,7 @@ public class TiendaActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         BarraInferior.conectar(this, binding.barra, R.id.tabTienda);
 
-        dbHelper = new TiendaDbHelper(this);
+        dbHelper = new TiendaDb(this);
 
         // paso 4 funcion onclick
         // Botón volver
@@ -54,7 +54,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearBotella.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                procesarCanje(TiendaDbHelper.ITEM_BOTELLA, TiendaDbHelper.COSTO_BOTELLA);
+                procesarCanje(TiendaDb.ITEM_BOTELLA, TiendaDb.COSTO_BOTELLA);
             }
         });
 
@@ -62,7 +62,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearToalla.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                procesarCanje(TiendaDbHelper.ITEM_TOALLA, TiendaDbHelper.COSTO_TOALLA);
+                procesarCanje(TiendaDb.ITEM_TOALLA, TiendaDb.COSTO_TOALLA);
             }
         });
 
@@ -70,7 +70,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearCreatina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                procesarCanje(TiendaDbHelper.ITEM_CREATINA, TiendaDbHelper.COSTO_CREATINA);
+                procesarCanje(TiendaDb.ITEM_CREATINA, TiendaDb.COSTO_CREATINA);
             }
         });
 
@@ -78,7 +78,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearProteina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                procesarCanje(TiendaDbHelper.ITEM_PROTEINA, TiendaDbHelper.COSTO_PROTEINA);
+                procesarCanje(TiendaDb.ITEM_PROTEINA, TiendaDb.COSTO_PROTEINA);
             }
         });
     }

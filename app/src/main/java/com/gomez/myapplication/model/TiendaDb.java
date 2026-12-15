@@ -6,7 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-public class TiendaDbHelper extends SQLiteOpenHelper {
+public class TiendaDb extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "tienda.db";
     private static final int DATABASE_VERSION = 1;
@@ -32,7 +32,7 @@ public class TiendaDbHelper extends SQLiteOpenHelper {
     private static final String COLUMN_RECOMPENSA = "recompensa";
     private static final String COLUMN_COSTO = "costo";
 
-    public TiendaDbHelper(Context context) {
+    public TiendaDb(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
