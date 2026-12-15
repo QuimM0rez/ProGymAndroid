@@ -5,6 +5,10 @@
     <string name="tab_liga">Liga</string>
     <string name="tab_retos">Retos</string>
     <string name="tab_mas">Más</string>
+    <string name="nav_comunidad">Comunidad y perfil</string>
+    <string name="nav_sedes">Sedes ProGym</string>
+    <string name="nav_reg_usuarios">Registrar usuarios</string>
+    <string name="nav_reg_gimnasios">Registrar gimnasios</string>
     <string name="nav_salir">Salir al ingreso</string>
     <string name="lista_guardados">Registros guardados</string>
     <style name="PestanaProGym">

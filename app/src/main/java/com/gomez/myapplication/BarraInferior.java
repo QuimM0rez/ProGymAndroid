@@ -22,16 +22,23 @@ public final class BarraInferior {
         barra.tabRetos.setOnClickListener(v -> abrir(pantalla, Desafio.class));
         barra.tabMas.setOnClickListener(v -> {
             PopupMenu menu = new PopupMenu(pantalla, v);
-            menu.getMenu().add(0, R.string.reg_usuarios, 0, R.string.reg_usuarios);
-            menu.getMenu().add(0, R.string.reg_gimnasios, 1, R.string.reg_gimnasios);
-            menu.getMenu().add(0, R.string.nav_salir, 2, R.string.nav_salir);
+            menu.getMenu().add(0, R.string.nav_comunidad, 0, R.string.nav_comunidad);
+            menu.getMenu().add(0, R.string.nav_sedes, 1, R.string.nav_sedes);
+            menu.getMenu().add(0, R.string.nav_reg_usuarios, 2, R.string.nav_reg_usuarios);
+            menu.getMenu().add(0, R.string.nav_reg_gimnasios, 3, R.string.nav_reg_gimnasios);
+            menu.getMenu().add(0, R.string.nav_salir, 4, R.string.nav_salir);
             menu.setOnMenuItemClickListener(opcion -> {
-                if (opcion.getItemId() == R.string.nav_salir) {
+                int id = opcion.getItemId();
+                if (id == R.string.nav_salir) {
                     Intent ingreso = new Intent(pantalla, LoginActivity.class);
                     ingreso.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     pantalla.startActivity(ingreso);
+                } else if (id == R.string.nav_comunidad) {
+                    abrir(pantalla, UsuariosActivity.class);
+                } else if (id == R.string.nav_sedes) {
+                    abrir(pantalla, GimnasiosActivity.class);
                 } else {
-                    boolean usuarios = opcion.getItemId() == R.string.reg_usuarios;
+                    boolean usuarios = id == R.string.nav_reg_usuarios;
                     if (pantalla instanceof RegistrosActivity &&
                             usuarios == pantalla.getIntent().getBooleanExtra(RegistrosActivity.EXTRA_USUARIOS, false)) {
                         return true;
