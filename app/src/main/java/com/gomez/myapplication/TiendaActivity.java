@@ -7,11 +7,13 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.gomez.myapplication.databinding.ActivityTiendaBinding;
+import com.gomez.myapplication.model.TiendaDbHelper;
 
 public class TiendaActivity extends AppCompatActivity {
 
     // paso 1 declaro la variable binding
     private ActivityTiendaBinding binding;
+    private TiendaDbHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,6 +25,8 @@ public class TiendaActivity extends AppCompatActivity {
         // paso 3 seteo o configuro
         setContentView(binding.getRoot());
         BarraInferior.conectar(this, binding.barra, R.id.tabTienda);
+
+        dbHelper = new TiendaDbHelper(this);
 
         // paso 4 funcion onclick
         // Botón volver
@@ -37,7 +41,12 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearPuntos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "Tienes 750 puntos disponibles para canjear", Toast.LENGTH_SHORT).show();
+                int puntos = dbHelper.obtenerPuntos();
+                Toast.makeText(
+                        TiendaActivity.this,
+                        "Tienes " + puntos + " puntos disponibles para canjear",
+                        Toast.LENGTH_SHORT
+                ).show();
             }
         });
 
@@ -45,7 +54,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearBotella.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Botella Deportiva por 500 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_BOTELLA, TiendaDbHelper.COSTO_BOTELLA);
             }
         });
 
@@ -53,7 +62,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearToalla.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Toalla de Gimnasio por 300 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_TOALLA, TiendaDbHelper.COSTO_TOALLA);
             }
         });
 
@@ -61,7 +70,7 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearCreatina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Creatina Monohidrato por 1200 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_CREATINA, TiendaDbHelper.COSTO_CREATINA);
             }
         });
 
@@ -69,8 +78,35 @@ public class TiendaActivity extends AppCompatActivity {
         binding.btnCanjearProteina.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(TiendaActivity.this, "¡Canjeaste Proteína Whey por 1500 puntos!", Toast.LENGTH_SHORT).show();
+                procesarCanje(TiendaDbHelper.ITEM_PROTEINA, TiendaDbHelper.COSTO_PROTEINA);
             }
         });
+    }
+
+    private void procesarCanje(String nombreRecompensa, int costo) {
+        boolean exito = dbHelper.canjearRecompensa(nombreRecompensa, costo);
+        if (exito) {
+            int restantes = dbHelper.obtenerPuntos();
+            Toast.makeText(
+                    this,
+                    "¡Canjeaste " + nombreRecompensa + " por " + costo + " puntos! Saldo: " + restantes,
+                    Toast.LENGTH_SHORT
+            ).show();
+        } else {
+            int actuales = dbHelper.obtenerPuntos();
+            Toast.makeText(
+                    this,
+                    "Puntos insuficientes (" + actuales + "/" + costo + ")",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (dbHelper != null) {
+            dbHelper.close();
+        }
     }
 }
