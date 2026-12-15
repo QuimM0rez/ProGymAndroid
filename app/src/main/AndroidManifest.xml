@@ -30,7 +30,7 @@
 
         <!-- Tienda de Puntos / Recompensas ProGym -->
         <activity
-            android:name=".TiendaActivity"
+            android:name=".model.TiendaActivity"
             android:exported="true" />
 
         <!-- Desafío del Gimnasio (Módulo Sebastián) -->
