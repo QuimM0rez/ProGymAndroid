@@ -96,8 +96,8 @@ public class TiendaActivity extends AppCompatActivity {
         binding.navDumbbell.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent irMain = new Intent(TiendaActivity.this, MainActivity.class);
-                startActivity(irMain);
+                Intent irGimnasios = new Intent(TiendaActivity.this, GimnasiosActivity.class);
+                startActivity(irGimnasios);
                 finish();
             }
         });
@@ -123,8 +123,8 @@ public class TiendaActivity extends AppCompatActivity {
         binding.navDots.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent irLogin = new Intent(TiendaActivity.this, LoginActivity.class);
-                startActivity(irLogin);
+                Intent irUsuarios = new Intent(TiendaActivity.this, UsuariosActivity.class);
+                startActivity(irUsuarios);
                 finish();
             }
         });

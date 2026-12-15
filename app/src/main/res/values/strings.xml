@@ -44,4 +44,17 @@
     <string name="avatar">Avatar</string>
     <string name="avatar2">Avatar</string>
     <string name="avatar3">Avatar</string>
+
+    <!-- Usuarios -->
+    <string name="titulo_usuarios">COMUNIDAD DE USUARIOS</string>
+    <string name="mi_perfil">Mi Perfil PRO GYM</string>
+    <string name="buscar_usuario">Buscar atleta o usuario...</string>
+    <string name="btn_editar_perfil">Editar Perfil</string>
+
+    <!-- Gimnasios -->
+    <string name="titulo_gimnasios">SEDES DE PRO GYM</string>
+    <string name="subtitulo_gimnasios">Encuentra tu gimnasio ProGym más cercano</string>
+    <string name="buscar_gimnasio">Buscar por sede o ciudad...</string>
+    <string name="btn_seleccionar_sede">Seleccionar Sede Principal</string>
+    <string name="btn_ver_detalles">Ver Detalles</string>
 </resources>

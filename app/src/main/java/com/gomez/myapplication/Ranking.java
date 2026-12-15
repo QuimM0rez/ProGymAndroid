@@ -58,8 +58,8 @@ public class Ranking extends AppCompatActivity {
         binding.navDumbbell.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent irMain = new Intent(Ranking.this, MainActivity.class);
-                startActivity(irMain);
+                Intent irGimnasios = new Intent(Ranking.this, GimnasiosActivity.class);
+                startActivity(irGimnasios);
                 finish();
             }
         });
@@ -84,8 +84,8 @@ public class Ranking extends AppCompatActivity {
         binding.navDots.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent irLogin = new Intent(Ranking.this, LoginActivity.class);
-                startActivity(irLogin);
+                Intent irUsuarios = new Intent(Ranking.this, UsuariosActivity.class);
+                startActivity(irUsuarios);
                 finish();
             }
         });

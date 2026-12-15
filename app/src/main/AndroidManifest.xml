@@ -42,6 +42,16 @@
         <activity
             android:name=".Ranking"
             android:exported="true" />
+
+        <!-- Módulo de Usuarios y Perfil -->
+        <activity
+            android:name=".UsuariosActivity"
+            android:exported="true" />
+
+        <!-- Módulo de Sedes y Gimnasios -->
+        <activity
+            android:name=".GimnasiosActivity"
+            android:exported="true" />
     </application>
 
 </manifest>
