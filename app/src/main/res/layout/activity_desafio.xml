@@ -1,60 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:orientation="vertical"
-    android:background="@color/negro"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/negro"
+    android:orientation="vertical"
+    android:padding="20dp"
     tools:context=".Desafio">
 
-    <Space
-        android:layout_width="400dp"
-        android:layout_height="40dp"/>
-
     <TextView
+        android:id="@+id/tvTituloDesafio"
         android:layout_width="wrap_content"
-        android:layout_height="35dp"
-        android:layout_gravity="center"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
         android:fontFamily="sans-serif-black"
         android:text="🏋️‍♂️ Desafio del Gimnasio 🏋️‍♀️"
         android:textColor="@color/rojo"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Space
-        android:layout_width="400dp"
-        android:layout_height="20dp"/>
+        android:textSize="20sp" />
 
     <TextView
+        android:id="@+id/tvInstruccionUsuario"
         android:layout_width="wrap_content"
-        android:layout_height="35dp"
-        android:layout_gravity="center"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
         android:fontFamily="sans-serif-black"
         android:text="Selecciona un usuario para registrar su desafio completado"
         android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:textAlignment="center" />
 
-    <Space
-        android:layout_width="400dp"
-        android:layout_height="30dp"/>
+    <!-- Selector para NOMBRE_USUARIO -->
+
+    <!-- Mensaje de error si no cargan los usuarios (se oculta/muestra desde Java) -->
+    <Spinner
+        android:id="@+id/spUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/white" />
 
     <TextView
+        android:id="@+id/tvErrorUsuarios"
         android:layout_width="wrap_content"
-        android:layout_height="35dp"
-        android:layout_gravity="center"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
         android:fontFamily="sans-serif-black"
         android:text="⚠️ No se pudieron cargar los usuarios. Verifica tu conexión."
         android:textColor="@color/rojo"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:textAlignment="center"
+        android:visibility="gone" />
 
-    </LinearLayout>
+    <!-- Campo para NOMBRE_DESAFIO (puedes cambiarlo a Spinner si tienes lista fija) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Nombre del desafío"
+        android:textColor="@color/white" />
+
+    <EditText
+        android:id="@+id/etNombreDesafio"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:hint="Ej. 100 abdominales"
+        android:inputType="textCapSentences"
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/white"
+        android:textColorHint="#AAAAAA" />
+
+    <!-- Campo opcional para PUNTOS_DESAFIO (si no es fijo por desafío, quítalo y asígnalo en Java) -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Puntos del desafío"
+        android:textColor="@color/white" />
+
+    <EditText
+        android:id="@+id/etPuntosDesafio"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:hint="Ej. 50"
+        android:inputType="number"
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/white"
+        android:textColorHint="#AAAAAA" />
+
+    <!-- Botón para disparar el guardado en SQLite -->
+    <Button
+        android:id="@+id/btnGuardarDesafio"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/rojo"
+        android:fontFamily="sans-serif-black"
+        android:text="Guardar desafío"
+        android:textColor="@color/white" />
+
+</LinearLayout>
